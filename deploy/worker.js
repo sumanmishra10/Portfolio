@@ -165,6 +165,131 @@ async function askProvider(provider, messages) {
   return { error: lastError };
 }
 
+// Built-in answers from the same facts, used when no AI key is set or the AI is down.
+function localReply(history) {
+  const raw = history[history.length - 1].content.toLowerCase();
+  const tokens = new Set(raw.replace(/[^a-z0-9+#.\s]/g, ' ').split(/\s+/).filter(Boolean));
+  const has = (...words) => words.some((w) => tokens.has(w));
+  const hasPhrase = (...phrases) => phrases.some((p) => raw.includes(p));
+
+  // Small talk and greetings
+  if (hasPhrase('how are you', 'kasto xa', 'kasto chha', 'k cha', 'k xa', 'k ho', 'khana khayeu', 'ke hal')) {
+    return "I'm doing great, thanks for asking! 😊 I'm Suman AI, Suman's assistant. Ask me about his work, projects, skills or how to hire him.";
+  }
+  if (hasPhrase('thank', 'dhanyabad', 'thanks')) {
+    return 'You are welcome! If you want to talk to Suman directly, email beingsuman10@gmail.com.';
+  }
+  if ((has('hi', 'hello', 'hey', 'namaste', 'namaskar') || hasPhrase('sanchai')) && tokens.size <= 4) {
+    return "Hello! 👋 I'm Suman AI, Suman's assistant. You can ask me about his experience, projects, skills, education or how to contact him.";
+  }
+
+  // Follow-up like "tell me more" or "ani"
+  if (has('more', 'detail', 'details', 'explain', 'ani', 'yes', 'ok') && history.length > 1) {
+    const previous = (history[history.length - 2]?.content || '').toLowerCase();
+    if (previous.includes('project')) {
+      return 'Pick a project: XmartCredit Mobile App, Loan Origination System, Disbursement System, Loan Public Portal or Hospital Management System. Tell me its name and I will explain what Suman built and with which tools.';
+    }
+    if (previous.includes('experience') || previous.includes('xmartpoint')) {
+      return 'At XmartPoint Technologies, Suman builds enterprise banking software: loan origination, disbursement and customer portals. He handles workflow automation, schema design, stored procedures, query tuning on SQL Server and PostgreSQL, REST APIs and deployment on IIS/VPS behind Cloudflare.';
+    }
+    if (previous.includes('service') || previous.includes('kinds of work')) {
+      return 'The five services are web applications, backend and APIs, mobile apps, databases and performance, and deployment and infrastructure. Ask about any one and I will share the tools behind it.';
+    }
+    if (previous.includes('skill') || previous.includes('toolbox')) {
+      return 'The toolbox covers C#, ASP.NET Core, ASP.NET MVC, .NET, React, JavaScript, TypeScript, Tailwind CSS, Flutter, Dart, Riverpod, Hive, SQL Server, PostgreSQL, T-SQL, Stored Procedures, REST APIs, Dio, Docker, Git, IIS, VPS, Cloudflare and Linux.';
+    }
+    return 'Sure! Tell me which part you want more detail on: projects, skills, experience, services, education, or how to hire Suman.';
+  }
+
+  // Experience (before projects, so "where does he work" gets the right answer)
+  if (hasPhrase('experience', 'job', 'company', 'worked', 'work history', 'current role', 'currently', 'career', 'employ', 'where does he work', 'where he works', 'xmartpoint', 'mraxes', 'mr axis') || has('xmartpoint')) {
+    return 'Suman has 3+ years of experience:\n• XmartPoint Technologies — Software Developer (.NET Full-Stack), Jan 2024 to Present. Banking systems: loan origination, disbursement and customer portals.\n• MR Axis Human Capital — Freelance Full-Stack Developer, 2025. Built and deployed a responsive React portfolio site.\n• Medipro — Flutter Developer Intern, Oct 2023 to Jan 2024. Hospital Management System with patient and appointment modules.';
+  }
+
+  // Specific technologies (before the general skills list)
+  if (hasPhrase('c#', 'c sharp', 'csharp', '.net', 'dotnet', 'asp.net') || has('aspnet')) {
+    return "C# and .NET are Suman's core stack. He builds ASP.NET Core and ASP.NET MVC backends, REST APIs, background services and stored procedures, mainly for banking and workflow systems.";
+  }
+  if (has('react', 'frontend', 'tailwind', 'javascript', 'typescript') || hasPhrase('front end', 'front-end')) {
+    return 'On the front end Suman uses React, JavaScript, TypeScript and Tailwind CSS. He builds dashboards, portals and workflow tools, and this portfolio site is built with React and Vite.';
+  }
+  if (has('flutter', 'dart', 'riverpod', 'hive', 'dio', 'mobile', 'android', 'ios')) {
+    return 'For mobile Suman builds Flutter apps with Riverpod, Hive and Dio. Examples are the XmartCredit Mobile App and the Hospital Management System, including offline caching and token handling.';
+  }
+  if (has('sql', 'database', 'databases', 'postgres', 'postgresql', 'query', 'queries', 't-sql') || hasPhrase('sql server', 'stored procedure', 'stored procedures', 't sql')) {
+    return 'Suman designs schemas, writes stored procedures and tunes queries on SQL Server and PostgreSQL. He also works with T-SQL and multi-database reporting, mostly for high-volume banking systems.';
+  }
+  if (has('docker', 'cloudflare', 'iis', 'vps', 'devops', 'deploy', 'deployment', 'linux', 'git') || hasPhrase('infrastructure')) {
+    return 'Suman handles deployment and infrastructure too: IIS, VPS, Cloudflare, Docker, Git and Linux. He sets up releases and handovers so the product goes live and stays online.';
+  }
+
+  // Specific projects
+  if (hasPhrase('xmartcredit', 'credit app', 'field app', 'mobile app', 'flutter app', 'otp login', 'appraisal')) {
+    return "XmartCredit Mobile App is a Flutter app for credit and loan operations in the field. It has OTP login, task approvals, pre-approval and credit-card appraisal flows, site inspection with geolocation and document upload. It uses Riverpod for state, Dio for APIs and Hive for offline caching, so field agents can keep working without signal.";
+  }
+  if (hasPhrase('origination', 'application approval', 'approval workflow', 'audit trail')) {
+    return 'Loan Origination System (2024) handles loan applications, approvals and a full audit trail. It uses configurable workflow stages, stored procedures and tuned SQL Server queries, with approval and rejection routing.';
+  }
+  if (hasPhrase('disbursement')) {
+    return 'Disbursement System (2024) automates the stage-based release of loan funds. It replaces manual release steps with live status tracking, rules-driven validation and stage-based business rules.';
+  }
+  if (hasPhrase('public portal', 'customer portal', 'loan status', 'portal')) {
+    return 'Loan Public Portal (2025) is a customer-facing portal that shows loan status and account information through secure REST APIs. It is responsive and mobile-first, with plain-language status views.';
+  }
+  if (hasPhrase('hospital', 'clinic', 'patient', 'appointment', 'medipro')) {
+    return 'Hospital Management System (2024) is a Flutter app with patient and appointment modules, REST API integration and form validation. The UI is optimised for lower-end Android devices.';
+  }
+  if (has('projects', 'project', 'portfolio', 'work', 'kaam', 'karya') && !hasPhrase('experience', 'job')) {
+    return 'Suman has 5 featured projects:\n• XmartCredit Mobile App — Flutter app for credit and loan field work\n• Loan Origination System — banking workflow with approval stages and audit trail\n• Disbursement System — stage-based loan fund release\n• Loan Public Portal — customer-facing loan status portal\n• Hospital Management System — Flutter app for patients and appointments\nTell me a project name and I will share more detail.';
+  }
+
+  // Skills and tools
+  if (hasPhrase('skill', 'toolbox', 'technology', 'technologies', 'tech stack', 'stack', 'tools', 'learned') || has('skills', 'technologies', 'tools')) {
+    return 'Suman works with C#, ASP.NET Core, ASP.NET MVC, .NET, React, JavaScript, TypeScript, Tailwind CSS, Flutter, Dart, Riverpod, Hive, SQL Server, PostgreSQL, T-SQL, Stored Procedures, REST APIs, Dio, Docker, Git, IIS, VPS, Cloudflare and Linux. His strongest areas are .NET backend work, React front ends, Flutter apps and SQL performance.';
+  }
+
+  // Services
+  if (hasPhrase('service', 'services', 'build', 'what do you do', 'what does he do', 'what does suman do', 'what can he build', 'what do you build', 'work on', 'offer', 'help with', 'k garcha', 'k kam')) {
+    return 'Suman builds 5 kinds of work:\n• Web Applications — React front ends with ASP.NET Core\n• Backend & APIs — C# services, authentication and REST APIs\n• Mobile Apps — Flutter apps for Android and iOS\n• Databases & Performance — schema design, stored procedures, query tuning\n• Deployment & Infrastructure — IIS, VPS and Cloudflare\nWhich one do you want to know more about?';
+  }
+
+  // Education
+  if (hasPhrase('education', 'study', 'studied', 'college', 'degree', 'bachelor', 'bim', 'school', 'qualification', 'padhai', 'padha')) {
+    return 'Suman holds a Bachelor in Information Management (BIM) from Kantipur College of Management and Information Technology, Kathmandu. He completed +2 Management at Shikshadeep College, Biratnagar, and his SLC at Eden National Secondary Boarding School, Biratnagar.';
+  }
+
+  // Hire, contact, availability
+  if (hasPhrase('hire', 'contact', 'email', 'mail', 'reach', 'available', 'availability', 'freelance', 'full time', 'fulltime', 'contract', 'job offer', 'collab', 'start a project', 'work with', 'price', 'cost', 'charge', 'interview', 'call', 'phone', 'number', 'sampark', 'kam garna', 'kaam garna')) {
+    return 'Suman is available for freelance work, contract, full-time roles and one-off builds. He usually replies within a day.\nEmail: beingsuman10@gmail.com\nYou can also use the Contact page on this site. He works remotely worldwide, or on-site in Kathmandu.';
+  }
+
+  // Location
+  if (hasPhrase('where is', 'where does', 'location', 'based in', 'kathmandu', 'nepal', 'live', 'from', 'address', 'remote', 'kaha', 'kata')) {
+    return 'Suman is based in Kathmandu, Nepal. He works remotely with clients and teams worldwide, and can also work on-site in Kathmandu.';
+  }
+
+  // Profile / about
+  if (hasPhrase('about', 'who is', 'who are you', 'your name', 'introduce', 'introduction', 'bio', 'background', 'story', 'summary', 'profile', 'suman mishra', 'timro', 'tapai', 'malai bhanau')) {
+    return 'Suman Mishra is a Software Engineer and .NET Full-Stack Developer from Kathmandu, Nepal. He has 3+ years of experience building enterprise banking software, workflow platforms and mobile apps, with C#, ASP.NET Core, React, Flutter and tuned SQL Server and PostgreSQL databases. He is available for freelance and full-time work.';
+  }
+
+  // Resume, socials, pages, stats
+  if (has('cv', 'resume', 'download')) {
+    return 'You can download Suman\'s CV here: /assets/Suman_Resume.pdf (also linked on the About page).';
+  }
+  if (hasPhrase('github', 'linkedin', 'facebook', 'instagram', 'social')) {
+    return 'Suman\'s profiles:\n• GitHub: https://github.com/sumanmishra10\n• LinkedIn: https://linkedin.com/in/suman-mishra-a52999369/\n• Facebook: https://www.facebook.com/whysumann/\n• Instagram: https://www.instagram.com/__suman.mishra__/';
+  }
+  if (hasPhrase('this website', 'this site', 'pages', 'website', 'home page', 'about page', 'contact page')) {
+    return 'This site has 4 pages: Home (/), Work (/work) with all projects in detail, About (/about) with his story, experience, education and CV, and Contact (/contact) to reach Suman.';
+  }
+  if (hasPhrase('year', 'experience', 'how long', 'stats', 'how many', 'products', 'shipped', 'project count')) {
+    return 'Suman has 3+ years of experience, has shipped 5+ products, uses 20+ technologies and has worked with 3 teams. He is currently a Software Developer at XmartPoint Technologies.';
+  }
+
+  return "I'm Suman AI, Suman's assistant. I can help with his projects, skills, experience, services, education or contact details. Try asking: \"What are Suman's best projects?\" or \"How can I hire him?\" You can also email him at beingsuman10@gmail.com.";
+}
+
 async function handleChat(request, env) {
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
 
@@ -186,10 +311,6 @@ async function handleChat(request, env) {
   }
 
   const providers = getProviders(env);
-  if (!providers.length) {
-    return json({ error: 'not_configured', provider: null }, 503);
-  }
-
   const messages = [{ role: 'system', content: SYSTEM_PROMPT }, ...history];
   let lastError = 'AI service did not answer';
 
@@ -199,7 +320,8 @@ async function handleChat(request, env) {
     lastError = result.error;
   }
 
-  return json({ error: lastError }, 502);
+  // No key set, or the AI provider failed: answer from Suman's built-in data.
+  return json({ reply: localReply(history), provider: 'builtin', note: lastError }, 200);
 }
 
 export default {
