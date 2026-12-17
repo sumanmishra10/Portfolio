@@ -100,18 +100,36 @@ const AboutPage = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative"
+              className="relative mx-auto w-full max-w-[470px] lg:ml-auto"
             >
-              <motion.div style={{ y: portraitY }}>
-                <div className="overflow-hidden rounded-t-[240px] border border-[color:var(--line)]">
-                  <img
-                    src="/assets/suman-hero.webp"
-                    alt="Suman Mishra"
-                    className="h-[380px] w-full object-cover object-[62%_22%] sm:h-[440px]"
-                  />
-                </div>
+              <motion.div style={{ y: portraitY }} className="relative">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-3 rounded-[36px] bg-[radial-gradient(closest-side,rgba(124,92,255,0.24),rgba(14,165,196,0.13)_58%,transparent_86%)] blur-2xl"
+                />
+                <motion.div
+                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative rounded-[28px] border border-[color:var(--g-card-border)] bg-white/85 p-2.5 shadow-[0_24px_60px_rgba(40,40,110,0.16)] backdrop-blur"
+                >
+                  <div className="relative overflow-hidden rounded-[20px]">
+                    <img
+                      src="/assets/suman-hero.webp"
+                      alt="Suman Mishra"
+                      className="aspect-[4/3.4] h-auto w-full object-cover object-[62%_22%] sm:aspect-[4/3.8]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(11,16,32,0.4),transparent)]"
+                    />
+                    <span className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-ink shadow-[0_4px_14px_rgba(16,20,40,0.14)] backdrop-blur">
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--grad)' }} />
+                      Software Engineer · 3+ yrs
+                    </span>
+                  </div>
+                </motion.div>
               </motion.div>
-              <p className="label-xs muted mt-4 flex justify-between">
+              <p className="label-xs muted mt-5 flex justify-between">
                 <span>Suman Mishra</span>
                 <span>Kathmandu, Nepal</span>
               </p>
