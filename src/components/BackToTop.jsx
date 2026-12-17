@@ -23,9 +23,9 @@ const BackToTop = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           whileHover={{ y: -3 }}
-          className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-cream/25 bg-ink text-cream shadow-lg"
+          className="btn-grad fixed bottom-24 right-6 z-40 !h-11 !w-11 !p-0"
         >
-          <ArrowUp size={16} />
+          <ArrowUp size={17} />
         </motion.button>
       )}
     </AnimatePresence>

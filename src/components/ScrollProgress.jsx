@@ -8,8 +8,8 @@ const ScrollProgress = () => {
   return (
     <motion.div
       aria-hidden="true"
-      style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-ink"
+      style={{ scaleX, background: 'var(--grad)' }}
+      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left"
     />
   );
 };

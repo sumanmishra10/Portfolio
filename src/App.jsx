@@ -1,7 +1,10 @@
 import React, { useEffect } from 'react';
 import ScrollProgress from './components/ScrollProgress';
 import BackToTop from './components/BackToTop';
+import ChatWidget from './components/ChatWidget';
 import CustomCursor from './components/CustomCursor';
+import SiteBackground from './components/SiteBackground';
+import FloatingLogos from './components/FloatingLogos';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import WorkPage from './pages/WorkPage';
@@ -30,11 +33,16 @@ function App() {
 
   return (
     <div className="relative min-h-screen">
+      <div className="intro-veil" aria-hidden="true" />
+      <SiteBackground />
+      <FloatingLogos />
+      <div className="grain" aria-hidden="true" />
       <ScrollProgress />
       <CustomCursor />
       <Navbar />
-      <main>{page}</main>
+      <main key={path}>{page}</main>
       <BackToTop />
+      <ChatWidget />
     </div>
   );
 }

@@ -35,22 +35,7 @@ const Contact = () => {
       <div className="mx-auto max-w-[1500px] px-5 sm:px-8">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
           <div>
-            <div className="label flex items-center gap-4">
-              <span className="h-px w-10 bg-current opacity-40" />
-              Contact
-            </div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="display display-tight mt-6 text-[clamp(2.4rem,6vw,4.6rem)]"
-            >
-              Let&rsquo;s build something that lasts.
-            </motion.h2>
-
-            <p className="muted mt-6 max-w-md text-[15px] leading-relaxed">
+            <p className="max-w-md text-[1rem] leading-relaxed text-[color:var(--text-2)]">
               Open to contract and full-time roles, remote or in Kathmandu. If you have a product that needs a
               full-stack engineer who also handles the deployment, let&rsquo;s talk.
             </p>
@@ -74,7 +59,7 @@ const Contact = () => {
                   target="_blank"
                   rel="noreferrer"
                   title={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--line)] transition-colors duration-300 hover:bg-cream hover:text-ink"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--border)] bg-white text-[color:var(--text-2)] transition-colors duration-300 hover:border-[color:var(--border-glow)] hover:text-ink"
                 >
                   <Icon size={16} />
                 </a>
@@ -135,7 +120,7 @@ const Contact = () => {
               <div className="flex flex-wrap items-center gap-5">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-6 py-3 text-[13px] font-medium transition-colors duration-300 hover:bg-cream hover:text-ink"
+                  className="inline-flex items-center gap-2 rounded-full bg-[image:var(--grad)] px-6 py-3 text-[13px] font-medium text-white shadow-[0_8px_24px_rgba(109,75,255,0.28)] transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.span

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Counter from './Counter';
+import CodeCard from './CodeCard';
 
 const stats = [
   { value: 3, suffix: '+', label: 'Years building' },
@@ -22,9 +23,9 @@ const About = () => {
           >
             <div className="overflow-hidden rounded-t-[240px] border border-[color:var(--line)]">
               <img
-                src="/assets/sumanp.png"
+                src="/assets/suman-portrait-dark.jpg"
                 alt="Suman Mishra"
-                className="h-[380px] w-full object-cover object-top grayscale sm:h-[460px]"
+                className="h-[380px] w-full object-cover object-[center_20%] sm:h-[460px]"
               />
             </div>
             <div className="label-xs mt-5 flex justify-between">
@@ -102,6 +103,17 @@ const About = () => {
               <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
+        </div>
+
+        <div className="mt-16 grid gap-8 border-t border-[color:var(--line)] pt-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-16">
+          <div>
+            <p className="label muted">Signature code</p>
+            <p className="muted mt-4 max-w-sm text-[14px] leading-relaxed">
+              A disbursement rule with its business logic in one place. Stages, guards and the ledger call — short
+              enough to read in a review, strict enough to trust with money.
+            </p>
+          </div>
+          <CodeCard />
         </div>
       </div>
     </section>

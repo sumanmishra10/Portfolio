@@ -9,9 +9,9 @@ const PageHeader = ({ label, title, intro }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="label flex items-center gap-4"
+          className="label flex items-center gap-4 text-[color:var(--accent)]"
         >
-          <span className="h-px w-10 bg-current opacity-40" />
+          <span className="h-px w-10 bg-current opacity-60" />
           {label}
         </motion.div>
 
@@ -19,7 +19,7 @@ const PageHeader = ({ label, title, intro }) => {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-          className="display display-tight mt-6 max-w-[18ch] text-[clamp(2.6rem,6.4vw,5rem)]"
+          className="display display-tight g-text mt-6 max-w-[18ch] text-[clamp(2.6rem,6.4vw,5rem)]"
         >
           {title}
         </motion.h1>

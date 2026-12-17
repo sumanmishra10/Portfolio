@@ -15,7 +15,7 @@ const stack = [
 ];
 
 const StackStrip = ({ label = 'Daily stack', dark = false }) => {
-  const cell = dark ? 'bg-ink hover:bg-cream' : 'bg-cream hover:bg-ink';
+  const cell = dark ? 'bg-white hover:bg-[#f1f3fb]' : 'bg-white hover:bg-[#f1f3fb]';
 
   return (
     <motion.div
@@ -42,7 +42,7 @@ const StackStrip = ({ label = 'Daily stack', dark = false }) => {
               width="30"
               height="30"
               loading="lazy"
-              className="h-7 w-7 object-contain grayscale transition-all duration-300 hover:grayscale-0"
+              className="h-7 w-7 object-contain opacity-80 transition-all duration-300 hover:opacity-100"
             />
           </motion.div>
         ))}

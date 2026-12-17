@@ -105,9 +105,9 @@ const AboutPage = () => {
               <motion.div style={{ y: portraitY }}>
                 <div className="overflow-hidden rounded-t-[240px] border border-[color:var(--line)]">
                   <img
-                    src="/assets/sumanp.png"
+                    src="/assets/suman-hero.webp"
                     alt="Suman Mishra"
-                    className="h-[380px] w-full object-cover object-top grayscale sm:h-[440px]"
+                    className="h-[380px] w-full object-cover object-[62%_22%] sm:h-[440px]"
                   />
                 </div>
               </motion.div>
@@ -268,7 +268,7 @@ const AboutPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.6, delay: index * 0.05 }}
-                className="group grid gap-3 border-t border-[color:var(--line)] py-7 transition-colors duration-500 hover:bg-cream/[0.03] md:grid-cols-[80px_minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-baseline md:gap-8 last:border-b"
+                className="group grid gap-3 border-t border-[color:var(--line)] py-7 transition-colors duration-500 hover:bg-ink/[0.02] md:grid-cols-[80px_minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-baseline md:gap-8 last:border-b"
               >
                 <span className="label muted">{index + 1}.0</span>
                 <h3 className="display text-[clamp(1.4rem,2.3vw,1.9rem)]">{service.title}</h3>
@@ -315,7 +315,7 @@ const AboutPage = () => {
           >
             <Link
               to="/contact"
-              className="rounded-full border border-cream/40 px-6 py-3 text-[13px] font-medium transition-colors duration-300 hover:bg-cream hover:text-ink"
+              className="rounded-full border border-[color:var(--border-glow)] bg-white px-6 py-3 text-[13px] font-medium text-ink transition-colors duration-300 hover:border-clay hover:bg-clay hover:text-white"
             >
               Let&rsquo;s talk
             </Link>

@@ -4,8 +4,10 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 const CustomCursor = () => {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const smoothX = useSpring(x, { stiffness: 420, damping: 34, mass: 0.35 });
-  const smoothY = useSpring(y, { stiffness: 420, damping: 34, mass: 0.35 });
+  const dotX = useSpring(x, { stiffness: 900, damping: 50, mass: 0.2 });
+  const dotY = useSpring(y, { stiffness: 900, damping: 50, mass: 0.2 });
+  const ringX = useSpring(x, { stiffness: 320, damping: 28, mass: 0.4 });
+  const ringY = useSpring(y, { stiffness: 320, damping: 28, mass: 0.4 });
 
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -49,23 +51,36 @@ const CustomCursor = () => {
   if (!enabled) return null;
 
   return (
-    <motion.div
-      aria-hidden="true"
-      style={{ x: smoothX, y: smoothY }}
-      className="pointer-events-none fixed left-0 top-0 z-[100] hidden mix-blend-difference md:block"
-    >
+    <>
       <motion.div
-        animate={{
-          width: hovering ? 56 : 12,
-          height: hovering ? 56 : 12,
-          opacity: visible ? 1 : 0,
-          scale: pressed ? 0.8 : 1,
-        }}
-        transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-        className="rounded-full bg-cream"
-        style={{ x: '-50%', y: '-50%' }}
-      />
-    </motion.div>
+        aria-hidden="true"
+        style={{ x: ringX, y: ringY, opacity: visible ? 1 : 0 }}
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden md:block"
+      >
+        <motion.div
+          animate={{
+            width: hovering ? 54 : pressed ? 20 : 34,
+            height: hovering ? 54 : pressed ? 20 : 36,
+            backgroundColor: hovering ? 'rgba(34,211,238,0.12)' : 'rgba(34,211,238,0)',
+            borderColor: hovering ? '#22d3ee' : '#7c5cff',
+          }}
+          transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+          style={{ x: '-50%', y: '-50%' }}
+          className="rounded-full border-[1.5px]"
+        />
+      </motion.div>
+      <motion.div
+        aria-hidden="true"
+        style={{ x: dotX, y: dotY, opacity: visible ? 1 : 0 }}
+        className="pointer-events-none fixed left-0 top-0 z-[100] hidden md:block"
+      >
+        <motion.div
+          animate={{ scale: pressed ? 1.8 : 1 }}
+          className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]"
+          style={{ x: '-50%', y: '-50%' }}
+        />
+      </motion.div>
+    </>
   );
 };
 
