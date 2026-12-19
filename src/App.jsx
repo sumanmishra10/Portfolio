@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import ScrollProgress from './components/ScrollProgress';
 import BackToTop from './components/BackToTop';
 import ChatWidget from './components/ChatWidget';
@@ -21,8 +21,28 @@ const titles = {
   '/fun': 'Fun Zone — Suman Mishra',
 };
 
+const THEME_KEY = 'suman-theme';
+
+const readTheme = () => {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch { /* storage blocked */ }
+  return 'light';
+};
+
 function App() {
   const path = usePath();
+  const [theme, setTheme] = useState(readTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { window.localStorage.setItem(THEME_KEY, theme); } catch { /* ignore */ }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   useEffect(() => {
     document.title = titles[path] || titles['/'];
@@ -42,7 +62,7 @@ function App() {
       <div className="grain" aria-hidden="true" />
       <ScrollProgress />
       <CustomCursor />
-      <Navbar />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main key={path}>{page}</main>
       <BackToTop />
       <ChatWidget />

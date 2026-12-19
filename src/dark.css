@@ -1,0 +1,402 @@
+/* ---------- Dark theme ---------- */
+/* Active when <html data-theme="dark">. Light stays the default. */
+
+html[data-theme='dark'] {
+  --color-cream: #0a0d18;
+  --color-ink: #e9ecf8;
+  --bg: #0a0d18;
+  --bg-2: #101425;
+  --surface: #12172b;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --border: #232a45;
+  --border-glow: rgba(139, 116, 255, 0.55);
+  --text: #e9ecf8;
+  --text-2: #a8b0cc;
+  --text-muted: #7c85a3;
+  --brand: #8b74ff;
+  --brand-2: #9b85ff;
+  --accent: #38bdf8;
+  --grad-soft: linear-gradient(135deg, rgba(139, 116, 255, 0.18), rgba(56, 189, 248, 0.14));
+  --glow-brand: 0 8px 30px rgba(109, 75, 255, 0.32);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --h1-grad: linear-gradient(100deg, #a58fff 0%, #8b74ff 35%, #4fd1ea 75%, #4fd1ea 100%);
+  --g-card: linear-gradient(145deg, rgba(24, 30, 54, 0.92), rgba(15, 19, 36, 0.82));
+  --g-card-base: rgba(20, 25, 46, 0.8);
+  --g-card-border: rgba(139, 116, 255, 0.26);
+  color-scheme: dark;
+}
+
+html[data-theme='dark'] body::before {
+  opacity: 0.45;
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(124, 92, 255, 0.22), transparent 60%),
+    radial-gradient(50% 50% at 100% 10%, rgba(34, 211, 238, 0.14), transparent 55%);
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #0a0d18;
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  border-color: #0a0d18;
+  background: rgba(139, 116, 255, 0.45);
+}
+
+html[data-theme='dark'] .band-dark {
+  background-color: #101425;
+}
+
+html[data-theme='dark'] .gcard {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme='dark'] .bento-card,
+html[data-theme='dark'] .bento-card:hover {
+  background: #12172b;
+}
+
+html[data-theme='dark'] .tool-tile {
+  background: linear-gradient(160deg, #161c33 0%, #11162a 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme='dark'] .tool-ico {
+  background: #0e1326;
+}
+
+html[data-theme='dark'] .tile {
+  background: linear-gradient(160deg, #161c33 0%, #11162a 100%);
+  border-color: rgba(139, 116, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 30px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme='dark'] .tile::before {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14), transparent 48%);
+}
+
+html[data-theme='dark'] .nav-shell {
+  background: rgba(14, 18, 34, 0.72);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme='dark'] .nav-scrolled .nav-shell {
+  background: rgba(14, 18, 34, 0.92);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='dark'] .hero-sky {
+  background: radial-gradient(120% 80% at 50% 0%, rgba(18, 22, 42, 0.95) 0%, rgba(12, 15, 30, 0.85) 50%, rgba(8, 10, 20, 0.8) 100%);
+}
+
+html[data-theme='dark'] .hero-grain {
+  mix-blend-mode: screen;
+  opacity: 0.04;
+}
+
+/* Tailwind bg-white / bg-white/x panels become dark surfaces */
+html[data-theme='dark'] [class*='bg-white'] {
+  background-color: rgba(21, 27, 50, 0.9) !important;
+}
+
+/* Chat widget */
+html[data-theme='dark'] .chat-fab {
+  background: rgba(18, 23, 43, 0.94);
+}
+html[data-theme='dark'] .chat-panel {
+  background: #10152a;
+}
+html[data-theme='dark'] .chat-close {
+  background: rgba(255, 255, 255, 0.06);
+}
+html[data-theme='dark'] .chat-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+}
+html[data-theme='dark'] .chat-list {
+  background: linear-gradient(180deg, #0d1224 0%, #10152a 100%);
+}
+html[data-theme='dark'] .chat-bubble.is-bot {
+  background: #1a2138;
+}
+html[data-theme='dark'] .chat-chip {
+  background: #151b32;
+}
+html[data-theme='dark'] .chat-error {
+  color: #ff9c93;
+  background: #2a1517;
+  border-color: #5a2422;
+}
+html[data-theme='dark'] .chat-form {
+  background: #10152a;
+}
+html[data-theme='dark'] .chat-input-row input {
+  background: #0c1122;
+}
+html[data-theme='dark'] .chat-input-row input:focus {
+  background: #0f1529;
+}
+
+/* Fun zone */
+html[data-theme='dark'] .fun-card {
+  background: rgba(18, 23, 43, 0.82);
+}
+html[data-theme='dark'] .fun-panel {
+  background: rgba(18, 23, 43, 0.86);
+}
+html[data-theme='dark'] .pill-btn,
+html[data-theme='dark'] .icon-btn,
+html[data-theme='dark'] .stat-pill,
+html[data-theme='dark'] .steer-btn,
+html[data-theme='dark'] .seg {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-2);
+}
+html[data-theme='dark'] .pill-btn:hover,
+html[data-theme='dark'] .icon-btn:hover {
+  color: var(--text);
+}
+html[data-theme='dark'] .pill-btn.on {
+  background: var(--grad);
+  color: #fff;
+}
+html[data-theme='dark'] .steer-btn:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+html[data-theme='dark'] .mem-back {
+  background: #151b32;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+html[data-theme='dark'] .mem-card.done .mem-back {
+  background: #102a26;
+}
+html[data-theme='dark'] .fun-win {
+  color: #6ee7b7;
+  background: #0f2621;
+}
+html[data-theme='dark'] .ttt-cell {
+  background: rgba(255, 255, 255, 0.06);
+}
+html[data-theme='dark'] .ttt-cell.x {
+  color: #b8a6ff;
+  background: #1c1a3a;
+}
+html[data-theme='dark'] .ttt-cell.o {
+  color: #4fd1ea;
+  background: #10262e;
+}
+html[data-theme='dark'] .game-stage {
+  background: #12172b;
+}
+html[data-theme='dark'] .game-overlay {
+  background: rgba(10, 14, 28, 0.72);
+}
+
+/* Ghar Patro */
+html[data-theme='dark'] .gp-cal,
+html[data-theme='dark'] .gp-card {
+  background: #12172b;
+  border-color: #232a45;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+html[data-theme='dark'] .gp-toolbar {
+  border-bottom-color: #232a45;
+  background: linear-gradient(135deg, #1a1f3a, #12172b);
+}
+html[data-theme='dark'] .gp-toolbar-title {
+  color: #e9ecf8;
+}
+html[data-theme='dark'] .gp-toolbar-en {
+  color: #8f97b5;
+}
+html[data-theme='dark'] .gp-headrow {
+  border-bottom-color: #232a45;
+  background: #161c34;
+}
+html[data-theme='dark'] .gp-dow {
+  color: #b6bdda;
+}
+html[data-theme='dark'] .gp-dow small {
+  color: #7c85a3;
+}
+html[data-theme='dark'] .gp-cell {
+  border-right-color: #1d2440;
+  border-bottom-color: #1d2440;
+  background: #12172b;
+}
+html[data-theme='dark'] .gp-cell .gp-np {
+  color: #e9ecf8;
+}
+html[data-theme='dark'] .gp-cell .gp-ad,
+html[data-theme='dark'] .gp-cell .gp-wd {
+  color: #7c85a3;
+}
+html[data-theme='dark'] .gp-cell.empty {
+  background: #0f1428;
+}
+html[data-theme='dark'] .gp-cell:hover:not(.empty) {
+  background: #171e38;
+}
+html[data-theme='dark'] .gp-cell.holiday {
+  background: #2a181c;
+}
+html[data-theme='dark'] .gp-cell.soft {
+  background: #2a2115;
+}
+html[data-theme='dark'] .gp-cell.holiday:hover:not(.empty),
+html[data-theme='dark'] .gp-cell.soft:hover:not(.empty) {
+  background: #332027;
+}
+html[data-theme='dark'] .gp-cell.today {
+  background: #221d4a;
+  box-shadow: inset 0 0 0 2px #8b74ff;
+}
+html[data-theme='dark'] .gp-cell.today .gp-np {
+  color: #b8a6ff;
+}
+html[data-theme='dark'] .gp-cell.selected {
+  background: #2b2257;
+  box-shadow: inset 0 0 0 2px #a78bfa;
+}
+html[data-theme='dark'] .gp-cell.today.selected {
+  background: #322766;
+}
+html[data-theme='dark'] .gp-cell .gp-ev,
+html[data-theme='dark'] .gp-cell.sat .gp-ad,
+html[data-theme='dark'] .gp-cell.sat .gp-np {
+  color: #ff8a80;
+}
+html[data-theme='dark'] .gp-cell .gp-ev.soft {
+  color: #fbbf24;
+}
+html[data-theme='dark'] .gp-sect-title {
+  color: #a8b0cc;
+}
+html[data-theme='dark'] .gp-row-btn:hover {
+  background: #1a2038;
+}
+html[data-theme='dark'] .gp-row-btn.sel {
+  background: #221d4a;
+}
+html[data-theme='dark'] .gp-row + .gp-row {
+  border-top-color: #232a45;
+}
+html[data-theme='dark'] .gp-daybadge {
+  background: #3a1c20;
+  color: #ff8a80;
+}
+html[data-theme='dark'] .gp-daybadge.amber {
+  background: #3a2c14;
+  color: #fbbf24;
+}
+html[data-theme='dark'] .gp-npname {
+  color: #e9ecf8;
+}
+html[data-theme='dark'] .gp-enname,
+html[data-theme='dark'] .gp-empty {
+  color: #8f97b5;
+}
+html[data-theme='dark'] .gp-chip {
+  background: #221d4a;
+  color: #b8a6ff;
+}
+html[data-theme='dark'] .gp-chip.today {
+  background: #10321f;
+  color: #6ee7b7;
+}
+html[data-theme='dark'] .gp-legend {
+  color: #a8b0cc;
+}
+
+/* Chess */
+html[data-theme='dark'] .chess-sq.sq-light {
+  background: #2a2f52;
+}
+html[data-theme='dark'] .chess-sq.sq-dark {
+  background: #4b3f8f;
+}
+html[data-theme='dark'] .chess-piece.w {
+  color: #ffffff;
+  -webkit-text-stroke: 1.3px #1c2148;
+}
+html[data-theme='dark'] .chess-piece.b {
+  color: #12162c;
+  -webkit-text-stroke: 1px #c9cff0;
+}
+
+/* Ludo */
+html[data-theme='dark'] .ludo-board {
+  background: #0f1428;
+}
+html[data-theme='dark'] .ludo-cell {
+  border-color: rgba(140, 130, 210, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+}
+html[data-theme='dark'] .ludo-cell.path {
+  background: rgba(255, 255, 255, 0.12);
+}
+html[data-theme='dark'] .ludo-cell.home-r {
+  background: #4a1d22;
+}
+html[data-theme='dark'] .ludo-cell.home-g {
+  background: #1c3a28;
+}
+html[data-theme='dark'] .ludo-cell.home-y {
+  background: #3d3014;
+}
+html[data-theme='dark'] .ludo-cell.home-b {
+  background: #1a2c48;
+}
+html[data-theme='dark'] .dice {
+  background: #1a2038;
+}
+html[data-theme='dark'] .dice i.on {
+  background: #d7dbff;
+}
+
+/* Ghumna Jam Playlist paper area (hero stays dark already) */
+html[data-theme='dark'] .bdp-paper {
+  background: radial-gradient(120% 80% at 50% 0%, #1b1526 0%, #15101c 55%, #100c15 100%);
+}
+html[data-theme='dark'] .bdp-rot {
+  border-color: #3a2a36;
+  background: #1e1726;
+  color: #f5e9df;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+html[data-theme='dark'] .bdp-rot.on {
+  background: linear-gradient(rgba(232, 163, 61, 0.12), rgba(232, 163, 61, 0.12)), #1e1726;
+}
+html[data-theme='dark'] .bdp-rot-np {
+  color: #ffe3c4;
+}
+html[data-theme='dark'] .bdp-rot-en,
+html[data-theme='dark'] .bdp-rot-time {
+  color: #e9c9a8;
+  opacity: 0.85;
+}
+html[data-theme='dark'] .bdp-rot-desc {
+  color: #c9b3a4;
+}
+html[data-theme='dark'] .bdp-horn {
+  color: #f3d6bd;
+}
+html[data-theme='dark'] .bdp-foot {
+  border-top-color: #33252b;
+}
+html[data-theme='dark'] .bdp-foot-text {
+  color: #b8a091;
+}
+html[data-theme='dark'] .bdp-foot-links a {
+  border-color: #4a3440;
+  background: #1e1726;
+  color: #f0c9a4;
+}
+html[data-theme='dark'] .bdp-foot-links a:hover {
+  border-color: #c24832;
+  background: #261c2c;
+}

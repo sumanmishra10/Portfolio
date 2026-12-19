@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, User, Briefcase, Mail, Gamepad2, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Home, User, Briefcase, Mail, Gamepad2, Menu, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import { Link, usePath } from '../router';
 
 const navLinks = [
@@ -11,7 +11,7 @@ const navLinks = [
   { name: 'Contact', href: '/contact', icon: Mail },
 ];
 
-const Navbar = () => {
+const Navbar = ({ theme = 'light', onToggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const path = usePath();
@@ -55,6 +55,15 @@ const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="grid h-9 w-9 place-items-center rounded-full border border-[color:var(--border)] bg-[var(--glass)] text-ink transition-colors hover:border-[color:var(--border-glow)]"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          >
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <Link to="/contact" className="btn-grad hidden !px-4 !py-2 !text-[0.82rem] sm:inline-flex">
             Let&rsquo;s Talk
             <ArrowUpRight size={14} />

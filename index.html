@@ -23,6 +23,14 @@
       rel="stylesheet"
     />
     <title>Suman Mishra — Software Engineer, .NET Full-Stack</title>
+    <script>
+      try {
+        var t = localStorage.getItem('suman-theme');
+        document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
