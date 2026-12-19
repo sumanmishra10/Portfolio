@@ -16,9 +16,9 @@ import GharPatro from '../components/fun/GharPatro';
 const OPTIONS = [
   {
     id: 'drive',
-    title: 'Bus Driver Playlist',
-    tag: 'Music · Highway Radio',
-    desc: 'Driver playlist with Nepali and Hindi travel songs, four time-based rotations and a radio player.',
+    title: 'Ghumna Jam Playlist',
+    tag: 'Music · Travel Radio',
+    desc: 'Travel playlist with Nepali and Hindi songs, four time-based rotations, a radio player and full screen mode.',
     icon: Bus,
     cta: 'Listen',
     accent: 'from-[#c24832] to-[#e09a3e]',
@@ -120,7 +120,7 @@ const FunZonePage = () => {
       <PageHeader
         label="Explore"
         title="Fun Zone"
-        intro="Take a short break. Play Snake, Flappy Bird, Memory Card, Tic Tac Toe, Chess or Ludo, open the Bus Driver Playlist for travel songs, or check today's Nepali and English date."
+        intro="Take a short break. Play Snake, Flappy Bird, Memory Card, Tic Tac Toe, Chess or Ludo, open the Ghumna Jam Playlist for travel songs, or check today's Nepali and English date."
       />
 
       <section className="band vgrid pb-24 pt-2">

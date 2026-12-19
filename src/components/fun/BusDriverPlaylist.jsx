@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, ExternalLink,
+  Maximize2, Minimize2,
 } from 'lucide-react';
 import './bus-driver.css';
 
@@ -124,6 +125,7 @@ const BusDriverPlaylist = () => {
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(60);
   const [muted, setMuted] = useState(false);
+  const [full, setFull] = useState(false);
 
   const rotation = ROTATIONS.find((r) => r.id === rotationId) || ROTATIONS[2];
   const autoRotation = useMemo(() => {
@@ -132,6 +134,7 @@ const BusDriverPlaylist = () => {
   }, []);
 
   const playerRef = useRef(null);
+  const stageRef = useRef(null);
   const playerHostRef = useRef(null);
   const readyRef = useRef(false);
   const volumeRef = useRef(volume);
@@ -142,7 +145,24 @@ const BusDriverPlaylist = () => {
   rotationRef.current = rotation;
   volumeRef.current = volume;
 
-  // Live Nepal clock (changes the rotation on its own through the day).
+  // Full screen uses the browser full screen API on the stage.
+  useEffect(() => {
+    const onChange = () => setFull(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
+  const toggleFull = useCallback(() => {
+    try {
+      if (document.fullscreenElement) {
+        document.exitFullscreen?.();
+      } else if (stageRef.current?.requestFullscreen) {
+        stageRef.current.requestFullscreen();
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);  // Live Nepal clock (changes the rotation on its own through the day).
   useEffect(() => {
     const tick = () => {
       const { time: t } = nptParts();
@@ -319,8 +339,8 @@ const BusDriverPlaylist = () => {
   const playlistUrl = `https://www.youtube.com/playlist?list=${rotation.list}`;
 
   return (
-    <section className="bdp" data-theme={rotation.id} aria-label="Bus Driver Playlist">
-      <div className="bdp-stage">
+    <section className={`bdp ${full ? 'bdp-full' : ''}`} data-theme={rotation.id} aria-label="Ghumna Jam Playlist">
+      <div ref={stageRef} className="bdp-stage">
         <img
           className="bdp-bg"
           src="/assets/bus-driver-hero.jpg"
@@ -334,6 +354,16 @@ const BusDriverPlaylist = () => {
             <span className="bdp-dot" aria-hidden="true" /> <b>ON AIR</b> <span>सवारी</span>
           </span>
           <div className="bdp-chrome-actions">
+            <button
+              type="button"
+              className="bdp-pill bdp-fullbtn"
+              onClick={toggleFull}
+              aria-label={full ? 'Exit full screen' : 'Full screen'}
+              title={full ? 'Exit full screen' : 'Full screen'}
+            >
+              {full ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+              <span className="bdp-fullbtn-txt">{full ? 'Exit' : 'Full screen'}</span>
+            </button>
             <a className="bdp-pill bdp-pill-yt" href={playlistUrl} target="_blank" rel="noreferrer">
               YouTube
             </a>
@@ -345,8 +375,8 @@ const BusDriverPlaylist = () => {
 
         <div className="bdp-hero">
           <h3 className="bdp-brand">
-            <span className="bdp-brand-np">डिलक्स बस</span>
-            <span className="bdp-brand-sub">Driver Playlist</span>
+            <span className="bdp-brand-np">घुम्न जाम</span>
+            <span className="bdp-brand-sub">Ghumna Jam Playlist</span>
             <span className="bdp-brand-tag">Nepali &amp; Hindi highway radio</span>
           </h3>
           <div className="bdp-hero-pills">

@@ -1,4 +1,4 @@
-/* Bus Driver Playlist — warm retro highway radio */
+/* Ghumna Jam Playlist — warm retro highway radio */
 .bdp {
   --bdp-np: 'Anek Devanagari', 'Noto Sans Devanagari', 'Inter', sans-serif;
   --bdp-ui: 'Familjen Grotesk', 'Inter', system-ui, sans-serif;
@@ -164,6 +164,37 @@
   border-color: transparent;
   background: #ff0033;
   color: #fff;
+}
+.bdp-fullbtn {
+  gap: 5px;
+  border-color: rgba(255, 255, 255, 0.28);
+  font-family: var(--bdp-ui);
+  font-size: 11px;
+}
+
+/* Full screen mode: the stage covers the whole screen */
+.bdp-stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  border-radius: 0;
+}
+.bdp-stage:fullscreen .bdp-bg {
+  object-position: center 45%;
+}
+.bdp-stage:fullscreen .bdp-hero {
+  padding-top: clamp(2.4rem, 12vh, 7rem);
+}
+.bdp-stage:fullscreen .bdp-playerwrap {
+  bottom: clamp(18px, 4vh, 44px);
+  width: min(680px, 100% - 32px);
+}
+.bdp-stage:fullscreen .bdp-player {
+  padding: 10px 18px 10px 10px;
+}
+.bdp-stage:fullscreen .bdp-thumb {
+  width: 58px;
+  height: 58px;
 }
 .bdp-pill-yt:hover {
   background: #e6002d;
@@ -790,6 +821,19 @@
   .bdp-pill {
     padding: 6px 9px;
     font-size: 10px;
+  }
+  .bdp-fullbtn {
+    padding: 6px 8px;
+  }
+  .bdp-fullbtn-txt {
+    display: none;
+  }
+  .bdp-stage:fullscreen .bdp-hero {
+    padding-top: clamp(1.6rem, 9vh, 4rem);
+  }
+  .bdp-stage:fullscreen .bdp-playerwrap {
+    width: calc(100% - 16px);
+    bottom: 14px;
   }
   .bdp-hero {
     padding-top: clamp(0.9rem, 5vh, 2.2rem);
