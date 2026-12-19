@@ -80,8 +80,8 @@ const OPTIONS = [
   {
     id: 'patro',
     title: 'Ghar Patro',
-    tag: 'Calendar · Nepali & English',
-    desc: 'Check the Nepali Bikram Sambat and English A.D. calendar for any month.',
+    tag: 'Calendar · Festivals & Holidays',
+    desc: 'Hamro Patro style Nepali calendar with B.S. and A.D. dates, festivals and public holidays.',
     icon: CalendarDays,
     cta: 'Open',
     accent: 'from-[#8b5cf6] to-[#ec4899]',
