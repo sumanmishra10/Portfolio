@@ -18,7 +18,7 @@ const OPTIONS = [
     id: 'drive',
     title: 'Ghumna Jam Playlist',
     tag: 'Music · Travel Radio',
-    desc: 'Travel playlist with Nepali and Hindi songs, four time-based rotations, a radio player and full screen mode.',
+    desc: 'Travel playlist with Nepali and Hindi songs, 90s movie songs (1990–2010), time-based rotations and full screen mode.',
     icon: Bus,
     cta: 'Listen',
     accent: 'from-[#c24832] to-[#e09a3e]',

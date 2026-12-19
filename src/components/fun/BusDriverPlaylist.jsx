@@ -8,6 +8,8 @@ import './bus-driver.css';
 const PLAYLISTS = {
   nepali: 'PLscFRufiHwjeHGqOzpSz5jXRagi1I4eYS',
   hindi: 'PLcVfz1-_0rj-7o8K2LwOCTT9RP3f-Q53L',
+  hindi90: 'PLAFjPVdERAkt7jNU1XW7EWXHLyYyf7Sux',
+  nepali90: 'PLD7wW5VULQmg3RSs1XKmTEbAUDzc1O_DG',
 };
 
 const ROTATIONS = [
@@ -50,6 +52,28 @@ const ROTATIONS = [
     hours: [18, 19, 20, 21],
     desc: 'घाम ओर्लँदा बल्ने बत्ती र बिस्तारै सुस्ताउने मन।',
     list: PLAYLISTS.nepali,
+  },
+  {
+    id: 'hindi90',
+    no: '०५',
+    theme: 'din',
+    np: 'हिन्दी ९०s मूभी',
+    en: "90's Hindi Movies · 1990–2010",
+    time: '1990 – 2010',
+    hours: [],
+    desc: 'नब्बेको दशकदेखि २०१० सम्मका हिन्दी चलचित्रका पुराना गीत।',
+    list: PLAYLISTS.hindi90,
+  },
+  {
+    id: 'nepali90',
+    no: '०६',
+    theme: 'saanjh',
+    np: 'नेपाली ९०s मूभी',
+    en: "90's Nepali Movies · 1990–2010",
+    time: '1990 – 2010',
+    hours: [],
+    desc: 'नब्बेको दशकदेखि २०१० सम्मका नेपाली चलचित्रका पुराना गीत।',
+    list: PLAYLISTS.nepali90,
   },
 ];
 
@@ -339,7 +363,7 @@ const BusDriverPlaylist = () => {
   const playlistUrl = `https://www.youtube.com/playlist?list=${rotation.list}`;
 
   return (
-    <section className={`bdp ${full ? 'bdp-full' : ''}`} data-theme={rotation.id} aria-label="Ghumna Jam Playlist">
+    <section className={`bdp ${full ? 'bdp-full' : ''}`} data-theme={rotation.theme || rotation.id} aria-label="Ghumna Jam Playlist">
       <div ref={stageRef} className="bdp-stage">
         <img
           className="bdp-bg"
@@ -377,11 +401,13 @@ const BusDriverPlaylist = () => {
           <h3 className="bdp-brand">
             <span className="bdp-brand-np">घुम्न जाम</span>
             <span className="bdp-brand-sub">Ghumna Jam Playlist</span>
-            <span className="bdp-brand-tag">Nepali &amp; Hindi highway radio</span>
+            <span className="bdp-brand-tag">Nepali &amp; Hindi highway radio · 90s movie songs</span>
           </h3>
           <div className="bdp-hero-pills">
             <button type="button" onClick={() => playRotation(ROTATIONS[0])}>रातको हाईवे</button>
             <button type="button" onClick={() => playRotation(ROTATIONS[2])}>दिउँसोको यात्रा</button>
+            <button type="button" onClick={() => playRotation(ROTATIONS[4])}>हिन्दी ९०s</button>
+            <button type="button" onClick={() => playRotation(ROTATIONS[5])}>नेपाली ९०s</button>
           </div>
         </div>
 
@@ -469,7 +495,7 @@ const BusDriverPlaylist = () => {
         <div className="bdp-board">
           <span className="bdp-board-kicker">PLAYLIST BOARD</span>
           <h4 className="bdp-board-title">यात्राका रोटेसन</h4>
-          <span className="bdp-board-sub">FOUR ROTATIONS · SERVED BY THE CLOCK (NPT)</span>
+          <span className="bdp-board-sub">FOUR CLOCK ROTATIONS + 90s MOVIE MIXES</span>
         </div>
 
         <div id="bdp-rotations" className="bdp-rotlist">
@@ -487,7 +513,7 @@ const BusDriverPlaylist = () => {
                 <span className="bdp-rot-main">
                   <span className="bdp-rot-top">
                     <span className="bdp-rot-np">{rot.np}</span>
-                    <span className="bdp-rot-time">{rot.time}</span>
+                    <span className="bdp-rot-time">{rot.hours.length ? rot.time : `On demand · ${rot.time}`}</span>
                   </span>
                   <span className="bdp-rot-meta">
                     <span className="bdp-rot-en">{rot.en}</span>
@@ -509,7 +535,7 @@ const BusDriverPlaylist = () => {
 
         <div className="bdp-foot">
           <p className="bdp-foot-text">
-            Songs play from YouTube. Pick any rotation, or just press play. The four rotations follow Nepal time and change through the day on their own. No sign-up needed.
+            Songs play from YouTube. Pick any rotation, or just press play. The four clock rotations follow Nepal time and change through the day on their own. The two 90s rotations play Hindi and Nepali movie songs from 1990 to 2010. No sign-up needed.
           </p>
           <div className="bdp-foot-links">
             <a href={`https://www.youtube.com/playlist?list=${PLAYLISTS.nepali}`} target="_blank" rel="noreferrer">
@@ -517,6 +543,12 @@ const BusDriverPlaylist = () => {
             </a>
             <a href={`https://www.youtube.com/playlist?list=${PLAYLISTS.hindi}`} target="_blank" rel="noreferrer">
               Hindi Highway playlist <ExternalLink size={10} />
+            </a>
+            <a href={`https://www.youtube.com/playlist?list=${PLAYLISTS.hindi90}`} target="_blank" rel="noreferrer">
+              Hindi 90s Movies playlist <ExternalLink size={10} />
+            </a>
+            <a href={`https://www.youtube.com/playlist?list=${PLAYLISTS.nepali90}`} target="_blank" rel="noreferrer">
+              Nepali 90s Movies playlist <ExternalLink size={10} />
             </a>
           </div>
         </div>
