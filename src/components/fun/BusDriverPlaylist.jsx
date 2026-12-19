@@ -368,7 +368,7 @@ const BusDriverPlaylist = () => {
         <img
           className="bdp-bg"
           src="/assets/bus-driver-hero.jpg"
-          alt="Vintage bus parked at a sunlit Nepali hill bazaar street"
+          alt="Suman Travel bus parked at a sunlit Nepali hill bazaar street, with Kathmandu and Biratnagar boards"
         />
         <div className="bdp-shade" aria-hidden="true" />
 
