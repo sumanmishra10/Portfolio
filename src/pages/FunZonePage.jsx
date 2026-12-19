@@ -4,7 +4,7 @@ import {
   Gamepad2, Bus, Worm, Bird, Layers, Grid3x3, Crown, Dices, CalendarDays, ArrowLeft, Play, Sparkles,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import BusDriveGame from '../components/fun/BusDriveGame';
+import BusDriverPlaylist from '../components/fun/BusDriverPlaylist';
 import SnakeGame from '../components/fun/SnakeGame';
 import FlappyBirdGame from '../components/fun/FlappyBirdGame';
 import MemoryGame from '../components/fun/MemoryGame';
@@ -16,12 +16,12 @@ import GharPatro from '../components/fun/GharPatro';
 const OPTIONS = [
   {
     id: 'drive',
-    title: 'Bus Drive',
-    tag: 'Game · Day & Night',
-    desc: 'Drive a bus on a highway, dodge traffic and play Nepali or Hindi travel songs.',
+    title: 'Bus Driver Playlist',
+    tag: 'Music · Highway Radio',
+    desc: 'Driver playlist with Nepali and Hindi travel songs, four time-based rotations and a radio player.',
     icon: Bus,
-    cta: 'Play',
-    accent: 'from-[#6d5efc] to-[#4f8ef7]',
+    cta: 'Listen',
+    accent: 'from-[#c24832] to-[#e09a3e]',
   },
   {
     id: 'snake',
@@ -89,7 +89,7 @@ const OPTIONS = [
 ];
 
 const PANELS = {
-  drive: BusDriveGame,
+  drive: BusDriverPlaylist,
   snake: SnakeGame,
   flappy: FlappyBirdGame,
   memory: MemoryGame,
@@ -120,7 +120,7 @@ const FunZonePage = () => {
       <PageHeader
         label="Explore"
         title="Fun Zone"
-        intro="Take a short break. Play Snake, Flappy Bird, Memory Card, Tic Tac Toe, Chess, Ludo or Bus Drive, or check today's Nepali and English date."
+        intro="Take a short break. Play Snake, Flappy Bird, Memory Card, Tic Tac Toe, Chess or Ludo, open the Bus Driver Playlist for travel songs, or check today's Nepali and English date."
       />
 
       <section className="band vgrid pb-24 pt-2">
