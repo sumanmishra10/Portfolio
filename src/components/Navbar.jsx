@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, User, Briefcase, Mail, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Home, User, Briefcase, Mail, Gamepad2, Menu, X, ArrowUpRight } from 'lucide-react';
 import { Link, usePath } from '../router';
 
 const navLinks = [
   { name: 'Home', href: '/', icon: Home },
   { name: 'About', href: '/about', icon: User },
   { name: 'Work', href: '/work', icon: Briefcase },
+  { name: 'Fun Zone', href: '/fun', icon: Gamepad2 },
   { name: 'Contact', href: '/contact', icon: Mail },
 ];
 

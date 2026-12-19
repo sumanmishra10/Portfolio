@@ -10,6 +10,7 @@ import Home from './pages/Home';
 import WorkPage from './pages/WorkPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import FunZonePage from './pages/FunZonePage';
 import { usePath } from './router';
 
 const titles = {
@@ -17,6 +18,7 @@ const titles = {
   '/work': 'Work — Suman Mishra',
   '/about': 'About — Suman Mishra',
   '/contact': 'Contact — Suman Mishra',
+  '/fun': 'Fun Zone — Suman Mishra',
 };
 
 function App() {
@@ -30,6 +32,7 @@ function App() {
   if (path === '/work') page = <WorkPage />;
   else if (path === '/about') page = <AboutPage />;
   else if (path === '/contact') page = <ContactPage />;
+  else if (path === '/fun') page = <FunZonePage />;
 
   return (
     <div className="relative min-h-screen">
