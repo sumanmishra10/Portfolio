@@ -1485,3 +1485,252 @@ main {
   .cal-head { font-size: 9.5px; letter-spacing: 0.04em; }
   .cal-cell .s { font-size: 9px; margin-top: 2px; }
 }
+
+/* Shared game stage */
+.game-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--g-card-border);
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(40, 40, 110, 0.14);
+}
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(2px);
+}
+.game-ico {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(80, 70, 180, 0.25);
+}
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(3, 42px);
+  gap: 0.35rem;
+  justify-content: center;
+}
+.dpad .steer-btn {
+  width: 46px;
+  height: 42px;
+}
+
+/* Chess */
+.chess-wrap {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .chess-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: 100%;
+  max-width: 540px;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--g-card-border);
+  box-shadow: 0 16px 36px rgba(40, 40, 110, 0.12);
+  container-type: inline-size;
+  user-select: none;
+}
+.chess-sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  font-size: 9.4cqw;
+  line-height: 1;
+  cursor: pointer;
+}
+.chess-sq.sq-light { background: #f3f0ff; }
+.chess-sq.sq-dark { background: #c9bffa; }
+.chess-sq.sel { box-shadow: inset 0 0 0 4px #6d4bff; }
+.chess-sq.last { box-shadow: inset 0 0 0 999px rgba(109, 75, 255, 0.16); }
+.chess-sq.sel.last { box-shadow: inset 0 0 0 4px #6d4bff; }
+.chess-sq.check {
+  background-image: radial-gradient(circle, rgba(239, 68, 68, 0.75), rgba(239, 68, 68, 0) 72%);
+}
+.chess-sq .dot {
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: rgba(109, 75, 255, 0.55);
+  pointer-events: none;
+}
+.chess-sq .cap-ring {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  border: 4px solid rgba(109, 75, 255, 0.6);
+  pointer-events: none;
+}
+.chess-piece {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
+}
+.chess-piece.w {
+  color: #ffffff;
+  -webkit-text-stroke: 1.3px #4a4f7a;
+  text-shadow: 0 3px 4px rgba(30, 30, 80, 0.25);
+}
+.chess-piece.b {
+  color: #1b2040;
+  -webkit-text-stroke: 1px #1b2040;
+  text-shadow: 0 3px 4px rgba(30, 30, 80, 0.25);
+}
+
+/* Ludo */
+.ludo-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .ludo-layout { grid-template-columns: minmax(0, 1fr); }
+}
+.ludo-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  grid-template-rows: repeat(15, minmax(0, 1fr));
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  border: 1px solid var(--g-card-border);
+  background: #fbfaff;
+  box-shadow: 0 16px 36px rgba(40, 40, 110, 0.12);
+  overflow: hidden;
+  user-select: none;
+}
+.ludo-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(140, 130, 210, 0.18);
+  background: rgba(255, 255, 255, 0.92);
+  box-sizing: border-box;
+}
+.ludo-cell.blank {
+  border-color: transparent;
+  background: transparent;
+}
+.ludo-cell.path { background: #ffffff; }
+.ludo-cell.safe::after {
+  content: '';
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: rgba(109, 75, 255, 0.3);
+}
+.ludo-cell.start-r { background: #fca5a5; }
+.ludo-cell.start-g { background: #86efac; }
+.ludo-cell.start-y { background: #fcd34d; }
+.ludo-cell.start-b { background: #93c5fd; }
+.ludo-cell.home-r { background: #fee2e2; }
+.ludo-cell.home-g { background: #dcfce7; }
+.ludo-cell.home-y { background: #fef3c7; }
+.ludo-cell.home-b { background: #dbeafe; }
+.ludo-base {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  padding: 11%;
+  box-sizing: border-box;
+  display: grid;
+  box-shadow: 0 8px 18px rgba(40, 40, 110, 0.12);
+  z-index: 1;
+}
+.ludo-base.r { left: 0; top: 0; background: #ef4444; border-radius: 22px 0 22px 0; }
+.ludo-base.g { left: 60%; top: 0; background: #22c55e; border-radius: 0 22px 0 22px; }
+.ludo-base.y { left: 60%; top: 60%; background: #f59e0b; border-radius: 22px 0 22px 0; }
+.ludo-base.b { left: 0; top: 60%; background: #3b82f6; border-radius: 0 22px 0 22px; }
+.ludo-yard {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+}
+.ludo-center {
+  position: absolute;
+  left: 40%;
+  top: 40%;
+  width: 20%;
+  height: 20%;
+  z-index: 1;
+  background: conic-gradient(from 45deg, #ef4444 0 25%, #22c55e 0 50%, #f59e0b 0 75%, #3b82f6 0);
+  border: 1px solid rgba(140, 130, 210, 0.35);
+  border-radius: 8px;
+}
+.ludo-token {
+  position: absolute;
+  width: 5.6%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(30, 30, 80, 0.35);
+  z-index: 3;
+  transition: left 0.18s ease, top 0.18s ease;
+  cursor: default;
+}
+.ludo-token::after {
+  content: '';
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+}
+.ludo-token.can {
+  cursor: pointer;
+  animation: ludoPulse 1s ease-in-out infinite;
+}
+@keyframes ludoPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(109, 75, 255, 0.55), 0 3px 8px rgba(30, 30, 80, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(109, 75, 255, 0.22), 0 3px 8px rgba(30, 30, 80, 0.35); }
+}
+.dice {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  width: 66px;
+  height: 66px;
+  padding: 9px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--g-card-border);
+  box-shadow: 0 10px 22px rgba(40, 40, 110, 0.14);
+  flex: none;
+}
+.dice i {
+  border-radius: 50%;
+  background: transparent;
+}
+.dice i.on { background: #3b3170; }

@@ -1,12 +1,16 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Gamepad2, Bus, Layers, Grid3x3, CalendarDays, ArrowLeft, Play, Sparkles,
+  Gamepad2, Bus, Worm, Bird, Layers, Grid3x3, Crown, Dices, CalendarDays, ArrowLeft, Play, Sparkles,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import BusDriveGame from '../components/fun/BusDriveGame';
+import SnakeGame from '../components/fun/SnakeGame';
+import FlappyBirdGame from '../components/fun/FlappyBirdGame';
 import MemoryGame from '../components/fun/MemoryGame';
 import TicTacToe from '../components/fun/TicTacToe';
+import ChessGame from '../components/fun/ChessGame';
+import LudoGame from '../components/fun/LudoGame';
 import GharPatro from '../components/fun/GharPatro';
 
 const OPTIONS = [
@@ -20,8 +24,26 @@ const OPTIONS = [
     accent: 'from-[#6d5efc] to-[#4f8ef7]',
   },
   {
+    id: 'snake',
+    title: 'Snake',
+    tag: 'Game · Classic',
+    desc: 'Steer the snake, eat apples and grow longer without hitting the wall or your tail.',
+    icon: Worm,
+    cta: 'Play',
+    accent: 'from-[#16a34a] to-[#84cc16]',
+  },
+  {
+    id: 'flappy',
+    title: 'Flappy Bird',
+    tag: 'Game · Tap to Fly',
+    desc: 'Tap to flap the bird and fly through pipes. Each pipe you pass gives one point.',
+    icon: Bird,
+    cta: 'Play',
+    accent: 'from-[#f59e0b] to-[#f97316]',
+  },
+  {
     id: 'memory',
-    title: 'Memory Match',
+    title: 'Memory Card',
     tag: 'Game · Brain',
     desc: 'Flip cards and match pairs of tool logos in as few moves as you can.',
     icon: Layers,
@@ -38,6 +60,24 @@ const OPTIONS = [
     accent: 'from-[#f59e0b] to-[#ef4444]',
   },
   {
+    id: 'chess',
+    title: 'Chess',
+    tag: 'Game · You vs Computer',
+    desc: 'Full chess with castling, en passant and check. You play White against the computer.',
+    icon: Crown,
+    cta: 'Play',
+    accent: 'from-[#475569] to-[#0f172a]',
+  },
+  {
+    id: 'ludo',
+    title: 'Ludo',
+    tag: 'Game · You vs Computer',
+    desc: 'Roll the dice, bring your tokens out on a 6, capture rivals and bring all 4 tokens home.',
+    icon: Dices,
+    cta: 'Play',
+    accent: 'from-[#e11d48] to-[#f59e0b]',
+  },
+  {
     id: 'patro',
     title: 'Ghar Patro',
     tag: 'Calendar · Nepali & English',
@@ -50,8 +90,12 @@ const OPTIONS = [
 
 const PANELS = {
   drive: BusDriveGame,
+  snake: SnakeGame,
+  flappy: FlappyBirdGame,
   memory: MemoryGame,
   ttt: TicTacToe,
+  chess: ChessGame,
+  ludo: LudoGame,
   patro: GharPatro,
 };
 
@@ -76,7 +120,7 @@ const FunZonePage = () => {
       <PageHeader
         label="Explore"
         title="Fun Zone"
-        intro="Take a short break. Play a game, drive a bus across Nepal with travel songs, or check today's Nepali and English date."
+        intro="Take a short break. Play Snake, Flappy Bird, Memory Card, Tic Tac Toe, Chess, Ludo or Bus Drive, or check today's Nepali and English date."
       />
 
       <section className="band vgrid pb-24 pt-2">
@@ -85,7 +129,7 @@ const FunZonePage = () => {
             <Sparkles size={13} /> Explore Fun Zone · {OPTIONS.length} options
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {OPTIONS.map((item, index) => {
               const Icon = item.icon;
               const isActive = active === item.id;
@@ -96,7 +140,7 @@ const FunZonePage = () => {
                   initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.5, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={{ y: -5 }}
                   onClick={() => open(item.id)}
                   className={`fun-card group text-left ${isActive ? 'active' : ''}`}
